@@ -2,29 +2,31 @@
    Catalogue data + filter + lightbox + floating UI + reveal. Vanilla JS. */
 
 const PAINTINGS = [
+  { slug:'frost_and_ember', title:'Frost and Ember', medium:'Oil on canvas', dim:'11 × 14 in', price:'$390 CAD', status:'enquire', note:'Warm sunset light along a frozen shoreline.' },
+  { slug:'moonlight_silence', title:'Moonlight Silence', medium:'Oil on canvas', dim:'12 × 12 in', price:'$330 CAD', status:'enquire', note:'Moonlight above the snow and pines.' },
+  { slug:'warm_threshold', title:'Warm Threshold', medium:'Oil on canvas', dim:'12 × 12 in', price:'$330 CAD', status:'enquire', note:'Snow-covered steps with a warm patch of orange.' },
+  { slug:'quiet_sanctuary', title:'Quiet Sanctuary', medium:'Oil on canvas', dim:'12 × 16 in', price:'$460 CAD', status:'enquire', note:'A warmly lit cabin set against blue snow.' },
+  { slug:'first_bloom_last_apple', title:'First Bloom, Last Apple', medium:'Oil on canvas', dim:'12 × 12 in', price:'At Westland Gallery · London, ON', status:'enquire', note:'Apples and blossom share the same branch.' },
+  { slug:'berry_study', title:'Berry Study', medium:'Oil on canvas', dim:'10 × 10 in', price:'At Leslie Grove Gallery · Toronto, ON', status:'enquire', note:'Blue grapes and a warm orange against a light ground.' },
+  { slug:'clarity_and_light', title:'Clarity and Light', medium:'Oil on canvas', dim:'10 × 10 in', price:'At Leslie Grove Gallery · Toronto, ON', status:'enquire', note:'A study in colour and light with fruit on a blue tabletop.' },
+  { slug:'geometry_of_taste', title:'Geometry of Taste', medium:'Oil on canvas', dim:'10 × 10 in', price:'At Leslie Grove Gallery · Toronto, ON', status:'enquire', note:'A pomegranate and citrus set against geometric blocks of colour.' },
   { slug:'silver_water', title:'Silver Water', medium:'Oil on canvas', dim:'8 × 10 in', price:'$120 CAD', status:'available', note:'Silver light reflected on blue water beside the shore.' },
-  { slug:'evening_bloom', title:'Evening Bloom', medium:'Oil on canvas', dim:'12 × 12 in', price:'Sold', status:'sold', note:'Yellow leaves in a glass vase against a rich blue background.' },
   { slug:'harvest_glow', title:'Harvest Glow', medium:'Oil on canvas', dim:'12 × 16 in', price:'Sold', status:'sold', note:'Grapes and lemon with glass vessels, set against a deep blue background.' },
   { slug:'quiet_forest_rhythm', title:'Quiet Forest Rhythm', medium:'Oil on canvas', dim:'11 × 14 in', price:'Sold', status:'sold', note:'Warm light between cool blue trees and a path through the forest.' },
-  { slug:'orange_umbrella', title:'Orange Umbrella', medium:'Oil on canvas', dim:'8 × 10 in', price:'$120 CAD', status:'available', note:'An orange umbrella and a beach chair beside sunlit water.' },
   { slug:'summer_sparks',    title:'Summer Sparks',           medium:'Oil on canvas',      dim:'11 × 14 in', price:'Sold', status:'sold', note:'Cut cosmos in a glass against a deep blue ground — warm summer colour caught at the table.' },
   { slug:'broken_balance',   title:'Broken Balance',          medium:'Acrylic on canvas',  dim:'24 × 24 in', price:'Sold', status:'sold', note:'Pomegranate and rose — a still life that plays warm reds against a bright blue field.' },
   { slug:'golden_pines',     title:'Golden Pines · Whispered Light', medium:'Oil on canvas', dim:'10 × 10 in', price:'Sold', status:'sold', note:'Sunlit trunks in a colourful stand of pines — light filtering low between the trees.' },
-  { slug:'the_lake_in_fall', title:'The Lake in Fall',        medium:'Oil on canvas',      dim:'18 × 24 in', price:'$330 CAD', status:'available', note:'Autumn reds mirrored in still water — a quiet Ontario shoreline turning for the season.' },
-  { slug:'citrus_wild_daisy',title:'Citrus & Wild Daisy',     medium:'Acrylic on canvas',  dim:'12 × 12 in', price:'$170 CAD', status:'available', note:'A daisy, an orange, and a halved citrus on a pink-and-blue table — small and bright.' },
-  { slug:'rose',             title:'Rose',                    medium:'Acrylic on canvas',  dim:'16 × 16 in', price:'Sold', status:'sold', note:'A single red rose in a round vase against a textured blue ground.' },
+  { slug:'the_lake_in_fall', title:'The Lake in Fall',        medium:'Oil on canvas',      dim:'18 × 24 in', price:'Sold', status:'sold', note:'Autumn reds mirrored in still water — a quiet Ontario shoreline turning for the season.' },
 
   { slug:'apple_blossom_reverie', title:'Apple Blossom Reverie', medium:'Oil on canvas',   dim:'12 × 12 in', price:'Sold', status:'sold', note:'Apples and apple blossom on a soft blue ground.' },
   { slug:'sun_in_a_glass',   title:'Sun in a Glass',          medium:'Oil on canvas',      dim:'12 × 12 in', price:'Sold', status:'sold', note:'Golden grapes catching the light in a glass — a study in warm translucence.' },
   { slug:'winter_forest',    title:'Winter Forest',           medium:'Acrylic on canvas',  dim:'18 × 24 in', price:'Sold', status:'sold', note:'Last winter light burning gold between snow-laden pines.' },
-  { slug:'barn',             title:'Barn',                    medium:'Oil on canvas',      dim:'16 × 24 in', price:'Sold', status:'sold', note:'An Ontario farm under a dramatic blue sky, gold field running to the horizon.' },
-  { slug:'cherries',         title:'Cherries',                medium:'Acrylic on canvas',  dim:'12 × 16 in', price:'Sold', status:'sold', note:'A row of ripe cherries, red against warm and blue — bold and close-up.' },
 ];
 
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PRINTS = new Set(['barn', 'winter_forest', 'the_lake_in_fall']);
-const IMAGE_SIZES = {silver_water:[2148,2740],evening_bloom:[2514,2428],harvest_glow:[3269,2456],quiet_forest_rhythm:[4504,3496],orange_umbrella:[2141,2681],summer_sparks:[1500,1175],broken_balance:[1500,1483],golden_pines:[1481,1500],the_lake_in_fall:[1500,1127],citrus_wild_daisy:[669,669],rose:[1500,1486],apple_blossom_reverie:[1472,1500],sun_in_a_glass:[1495,1500],winter_forest:[1500,1112],barn:[1500,990],cherries:[1500,1093]};
-const LANDSCAPES = new Set(['silver_water', 'quiet_forest_rhythm', 'orange_umbrella', 'golden_pines', 'the_lake_in_fall', 'winter_forest', 'barn']);
+const PRINTS = new Set(['winter_forest', 'the_lake_in_fall']);
+const IMAGE_SIZES = {frost_and_ember:[1450,1129],moonlight_silence:[1432,1450],warm_threshold:[1422,1450],quiet_sanctuary:[1450,1072],clarity_and_light:[880,883],berry_study:[1016,1035],geometry_of_taste:[923,945],first_bloom_last_apple:[1595,1600],silver_water:[2148,2740],evening_bloom:[2514,2428],harvest_glow:[3269,2456],quiet_forest_rhythm:[4504,3496],summer_sparks:[1500,1175],broken_balance:[1500,1483],golden_pines:[1481,1500],the_lake_in_fall:[1500,1127],citrus_wild_daisy:[669,669],rose:[1500,1486],apple_blossom_reverie:[1472,1500],sun_in_a_glass:[1495,1500],winter_forest:[1500,1112],cherries:[1500,1093]};
+const LANDSCAPES = new Set(['frost_and_ember', 'moonlight_silence', 'warm_threshold', 'quiet_sanctuary', 'silver_water', 'quiet_forest_rhythm', 'golden_pines', 'the_lake_in_fall', 'winter_forest']);
 const HOVER  = window.matchMedia('(hover: hover)').matches;
 
 let activeDialog = null;
@@ -120,7 +122,7 @@ function openLB(i){
   lbImg.src = `images/${p.slug}.jpg`; lbImg.alt = p.title;
   lbTitle.textContent = p.title;
   lbMeta.innerHTML = p.dim ? `${p.medium}&nbsp;&nbsp;·&nbsp;&nbsp;${p.dim}` : p.medium;
-  lbPrice.textContent = p.status === 'available' ? p.price + ' · At Sunset Arts Gallery' : 'Original sold';
+  lbPrice.textContent = p.status === 'sold' ? 'Original sold' : p.status === 'available' ? p.price + ' · At Sunset Arts Gallery' : p.price;
   lbPrice.className = p.status === 'sold' ? 'p sold' : 'p';
   lbDesc.textContent = p.note;
   lbBtn.href = '#contact';
@@ -162,7 +164,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); }
 
 /* ---- build side nav dots ---- */
 const dotNav = document.getElementById('dotnav');
-const STOPS = [['top','Top'],['work','Work'],['teaching','Teaching'],['about','About'],['contact','Contact']];
+const STOPS = [['top','Top'],['work','Work'],['monumental-work','Mosaic & Public Art'],['teaching','Teaching'],['about','About'],['contact','Contact']];
 if (dotNav){
   STOPS.forEach(([id,label]) => {
     const a = document.createElement('a');
@@ -260,23 +262,48 @@ if (!REDUCE){
 
 /* ---- teaching photo galleries ---- */
 const TEACH_GALLERY = {
-  mosaic: [
-    { src:'mosaic_detail.jpg', cap:'A snowflake mosaic' },
-    { src:'mosaic_class.jpg',  cap:'Mosaic workshop at SHAC' },
-    { src:'mosaic_smile.jpg',  cap:'A finished tile coming together' },
+  "cat_window": [
+    {
+      "src": "leaf_result.jpg",
+      "cap": "Past botanical printmaking workshop · Prints made in class"
+    },
+    {
+      "src": "leaf_class.jpg",
+      "cap": "Past botanical printmaking workshop · Working with leaves"
+    },
+    {
+      "src": "leaf_detail.jpg",
+      "cap": "Past botanical printmaking workshop · Fern print detail"
+    },
+    {
+      "src": "mixed_wall.jpg",
+      "cap": "Past mixed-media workshop · Work on display"
+    }
   ],
-  leaf: [
-    { src:'leaf_class.jpg',  cap:'Leaf printing in progress' },
-    { src:'leaf_result.jpg', cap:'Prints laid out to dry' },
-    { src:'leaf_detail.jpg', cap:'A single fern print' },
-    { src:'mixed_wall.jpg',  cap:'Mixed-media still lifes from class' },
+  "garden_frame": [
+    {
+      "src": "mosaic-workshop-hands.jpg",
+      "cap": "Past mosaic workshop · Laying out coloured tiles"
+    },
+    {
+      "src": "mosaic-workshop-wide.jpg",
+      "cap": "Past mosaic workshop · The group at work"
+    },
+    {
+      "src": "mosaic-workshop-table.jpg",
+      "cap": "Past mosaic workshop · Individual designs in progress"
+    }
   ],
-  acrylic: [
-    { src:'acrylic_studio.jpg', cap:'The studio at work' },
-    { src:'acrylic_class.jpg',  cap:'Adult beginners painting' },
-    { src:'acrylic_work.jpg',   cap:'Palette and a sunset-forest canvas' },
-    { src:'acrylic_table.jpg',  cap:'Paints and brushes mid-session' },
-  ],
+  "tea_citrus": [
+    {
+      "src": "oil-glazing-results.jpg",
+      "cap": "Past oil still-life workshop · Finished paintings"
+    },
+    {
+      "src": "oil-glazing-process.jpg",
+      "cap": "Past oil still-life workshop · Painting in class"
+    }
+  ]
 };
 
 const tgal = document.getElementById('tgal');

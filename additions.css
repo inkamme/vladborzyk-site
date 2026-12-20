@@ -1,0 +1,123 @@
+
+/* Scoped styles for the additions. Existing site stylesheet is unchanged. */
+#monumental-work{scroll-margin-top:5rem}
+.va-projects,.va-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;align-items:start}
+.va-label,.va-open,.va-back{font-family:"IBM Plex Mono",monospace;font-size:.81rem;letter-spacing:.04em}
+.va-pending{border:1px dashed #a78e69;padding:1rem 1.15rem;margin:.6rem 0 2.2rem;max-width:42rem}
+.va-pending p,.va-intro{margin:.25rem 0 1.05rem}
+.va-pending p{margin-bottom:0}
+.va-case{border:1px solid #aa95725c}
+.va-case summary{cursor:pointer;list-style:none;display:grid;gap:.4rem;padding:.75rem .75rem 1rem}
+.va-case summary::-webkit-details-marker{display:none}
+.va-case summary img{display:block;width:100%;height:clamp(11rem,31vw,20rem);object-fit:contain;background:#26241f}
+.va-case summary strong{font-family:"EB Garamond",serif;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.15}
+.va-open{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.va-case[open] .va-open,.va-case:not([open]) .va-case-body{display:none}
+.va-case-body{padding:0 .8rem 1rem}
+.va-case-body p{margin:.35rem 0 .65rem}
+.va-photo-grid figure{margin:0;min-width:0}
+.va-photo-grid img{display:block;width:100%;height:auto;max-height:27rem;object-fit:contain;object-position:left center}
+.va-photo-grid figcaption{font-size:1rem;margin:.35rem 0 .6rem}
+.va-contact{margin:1.6rem 0 0}
+.va-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.va-archive{min-height:100vh;padding-top:3rem}
+.va-archive-entry{border-top:1px solid #aa95725c;padding:1.2rem 0;margin:0 auto;max-width:58rem}
+.va-archive-entry h2{margin:0 0 .25rem}
+.va-archive-entry p{margin:0 0 .85rem}
+.va-back{display:inline-block;margin-bottom:1.3rem}
+.va-archive .stitle h1{font-size:clamp(2.6rem,7vw,4.25rem);line-height:1.05}
+@media(max-width:720px){.va-course-grid{grid-template-columns:1fr}.va-projects{grid-template-columns:1fr}}
+@media(max-width:420px){.va-photo-grid{grid-template-columns:1fr}.nav .menu li a[href="#monumental-work"]{white-space:normal;text-align:center}}
+
+.va-solo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.1rem,5vw,3rem);align-items:center;margin:1rem 0 2.5rem;max-width:62rem}
+.va-solo figure{margin:0}
+.va-solo img{display:block;width:100%;height:auto;max-height:36rem;object-fit:contain;object-position:left}
+.va-solo h4{font-family:"EB Garamond",serif;font-size:clamp(1.7rem,4vw,2.65rem);margin:.35rem 0 .4rem;line-height:1.05}
+.va-solo p{margin:0}
+@media(max-width:620px){.va-solo{grid-template-columns:1fr}.va-solo img{max-height:none}}
+
+.va-poster a{display:block}
+.va-poster img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.va-workshop-story{grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr)}
+.va-oil-results{grid-template-columns:1fr}
+@media(max-width:630px){.va-workshop-story{grid-template-columns:1fr}}
+
+/* Revision 3: portfolio photos only. */
+.va-mosaic-cover{margin-bottom:1rem}
+.va-mosaic-cover img{filter:brightness(1.07)}
+.va-mosaic-more{margin:0 0 2.5rem;max-width:62rem}
+.va-mosaic-more summary{cursor:pointer}
+.va-mosaic-more .va-photo-grid{margin-top:1rem}
+.va-photo-grid a{display:block}
+
+/* Use the same poster frame as the original teaching cards. */
+.va-course-grid .course-poster img{height:100%;object-fit:contain;object-position:center top}
+.va-archive-entry[id]{scroll-margin-top:1.25rem}
+
+/* Restore the original Teaching card pattern; keep this scoped to workshop photos. */
+.teach-card .t-photo{
+  display:grid;place-items:center;
+  padding:clamp(12px,2.7vw,27px);
+}
+.teach-card .t-photo img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:100%;
+  min-width:0;min-height:0;object-fit:contain;box-sizing:border-box;
+  border:1px solid #fffaf0;
+}
+.teach-card .t-photo .t-hint{pointer-events:none}
+.teach-card .t-photo:focus-visible{outline:2px solid var(--gold-light);outline-offset:-4px}
+@media (hover:none){
+  .teach-card .t-photo .t-hint{opacity:1;transform:none}
+}
+
+/* Teaching: new workshop posters with the original botanical detail panel. */
+.teach-card .va-workshop-photo{padding:0;display:block;aspect-ratio:1007/1247;background:#211a11;border-bottom:0}
+.teach-card .va-workshop-photo img{
+  width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;
+  object-position:center;border:0;
+}
+.teach-card .va-workshop-photo .va-workshop-poster-art{width:100%;height:auto;max-height:none;object-fit:initial;border:0}
+.teach-card .va-workshop-photo .va-workshop-hover{
+  position:absolute;inset:0;opacity:0;transition:opacity .28s ease;
+}
+@media (hover:hover){.teach-card .va-workshop-photo:hover .va-workshop-hover{opacity:1}}
+.teach-card .va-workshop-photo .t-hint{z-index:1}
+.va-workshop-ticket{
+ position:relative;isolation:isolate;overflow:hidden;
+ color:#342313;text-align:center;padding:clamp(.8rem,2.6vw,1.4rem) clamp(.4rem,2.1vw,1.35rem) clamp(1.2rem,3.6vw,2.5rem);
+ background:radial-gradient(ellipse at 40% 32%,#f8eddb,#f1e1c9);
+ border-top:1px solid #fff1da;border-bottom:1px solid #c6aa7f;
+}
+.va-workshop-ticket::before{
+ /* The original botanical corner, with the reference poster’s text masked out. */
+ content:'';position:absolute;z-index:-1;inset:auto 0 0 auto;width:25%;height:auto;aspect-ratio:256/244;
+ background:url('images/teaching/botanical-panel-source.webp') right bottom / 400% auto no-repeat;
+ mask-image:linear-gradient(to right,transparent,#000 15%),linear-gradient(to bottom,transparent,#000 15%);
+ mask-composite:intersect;pointer-events:none;
+}
+.va-workshop-facts{display:grid;grid-template-columns:1.14fr 1fr 1.12fr;align-items:stretch}
+.va-workshop-facts>span:first-child{text-transform:uppercase}
+.va-workshop-facts>span{
+ display:flex;align-items:center;justify-content:center;gap:.36rem;
+ padding:0 .27rem;text-align:left;font-family:var(--serif);line-height:1.05;font-size:clamp(.79rem,1.7vw,1.18rem);
+}
+.va-workshop-facts>span+span{border-left:1px solid #94764a66}
+.va-workshop-facts svg{width:1.12rem;height:1.12rem;flex:none}
+.va-ticket-rule{position:relative;background:#ba9b66;height:1px;width:58%;margin:.78rem auto .4rem}
+.va-ticket-rule::after{content:'';position:absolute;width:.3rem;height:.3rem;border-radius:50%;background:#a77b3c;left:50%;top:50%;transform:translate(-50%,-50%)}
+.va-ticket-price,.va-ticket-artist{display:block;font-family:var(--serif)}
+.va-ticket-price{font-size:clamp(1.32rem,3.1vw,2rem);font-weight:500;letter-spacing:.045em;line-height:1.1}
+.va-ticket-artist{text-transform:uppercase;letter-spacing:.16em;font-size:clamp(.98rem,2.4vw,1.48rem);line-height:1.1;margin-top:.35rem}
+
+.va-ticket-signature{display:block;font-family:var(--serif);font-size:clamp(.73rem,1.65vw,1.13rem);line-height:1.1;margin:.24rem auto 0}
+
+/* Match the approved three-card row on desktop; retain existing narrow layouts. */
+@media (min-width: 960px){
+  #teaching .teach-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #teaching .va-workshop-ticket{padding-inline:clamp(.44rem,1.2vw,1rem)}
+  #teaching .va-workshop-facts{grid-template-columns:1.29fr .96fr 1.20fr;align-items:stretch}
+  #teaching .va-workshop-facts>span{min-height:3.18em;padding-inline:.18rem;gap:.22rem;font-size:clamp(.73rem,1.18vw,1rem)}
+  #teaching .va-workshop-facts>span:nth-child(2){white-space:nowrap}
+  #teaching .va-workshop-facts svg{width:.92rem}
+  #teaching .va-ticket-signature{font-size:clamp(.72rem,1.13vw,.94rem)}
+}
